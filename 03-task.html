@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 03</title>
+
+    <style>
+        .error {
+            color: red;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    Операнд 1: <input id="input1" type="text"> <br />
+    <span id="input1Error" class="error">Введите значение</span> <br />
+    
+    Операнд 2: <input id="input2" type="text"> <br />
+    <span id="input2Error" class="error">Введите значение</span> <br />
+
+    <button id="add-btn">+</button>
+    <button id="rem-btn">-</button>
+    <button id="mul-btn">*</button>
+    <button id="div-btn">/</button>
+    <button id="reset-btn">reset</button>
+
+    <script>
+    let input1 = document.querySelector("#input1");
+    let input2 = document.querySelector("#input2");
+
+    let err1 = document.querySelector("#input1Error");
+    let err2 = document.querySelector("#input2Error");
+
+    function check() {
+        let ok = true;
+
+        if (!input1.value.trim()) {
+            input1.classList.add("input-error");
+            err1.style.display = "inline";
+            ok = false;
+        } else {
+            input1.classList.remove("input-error");
+            err1.style.display = "none";
+        }
+
+        if (!input2.value.trim()) {
+            input2.classList.add("input-error");
+            err2.style.display = "inline";
+            ok = false;
+        } else {
+            input2.classList.remove("input-error");
+            err2.style.display = "none";
+        }
+
+        return ok;
+    }
+
+    add-btn.onclick = function () {
+        if (check()) alert(+input1.value + +input2.value);
+    };
+
+    rem-btn.onclick = function () {
+        if (check()) alert(input1.value - input2.value);
+    };
+
+    mul-btn.onclick = function () {
+        if (check()) alert(input1.value * input2.value);
+    };
+
+    div-btn.onclick = function () {
+        if (check()) alert(input1.value / input2.value);
+    };
+
+    reset-btn.onclick = function () {
+        input1.value = 0;
+        input2.value = 0;
+
+        input1.classList.remove("input-error");
+        input2.classList.remove("input-error");
+        err1.style.display = "none";
+        err2.style.display = "none";
+    };
+</script>
+
+</body>
+
+</html>

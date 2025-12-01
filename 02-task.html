@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 02</title>
+</head>
+
+<body>
+    <h2>Вычисление объёма цилиндра</h2>
+
+    <label>Радиус (r): </label>
+    <input type="number" id="radius" step="0.1"><br><br>
+
+    <label>Высота (h): </label>
+    <input type="number" id="height" step="0.1"><br><br>
+
+    <button onclick="calcVolume()">Рассчитать</button>
+
+    <h3>Результат:</h3>
+    <div id="result"></div>
+
+    <script>
+        function calcVolume() {
+            const r = parseFloat(document.getElementById('radius').value);
+            const h = parseFloat(document.getElementById('height').value);
+
+            if (isNaN(r) || isNaN(h) || r <= 0 || h <= 0) {
+                document.getElementById('result').innerText = "Введите корректные положительные значения!";
+                return;
+            }
+
+            const volume = Math.PI * r * r * h;
+
+            document.getElementById('result').innerText =
+                "Объём цилиндра: " + volume.toFixed(3);
+        }
+    </script>
+</body>
+
+</html>

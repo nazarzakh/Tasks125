@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiple Buttons</title>
+</head>
+<body>
+
+    <button id="btn1">Button 1</button>
+    <button id="btn2">Button 2</button>
+    <button id="btn3">Button 3</button>
+
+    <script>
+        const b1 = document.getElementById('btn1');
+        const b2 = document.getElementById('btn2');
+        const b3 = document.getElementById('btn3');
+
+        b1.onclick = function() {
+            alert("Hello world from Button 1");
+        };
+
+        b2.onclick = function() {
+            alert("Hello world from Button 2");
+        };
+
+        b3.onclick = function() {
+            alert("Hello world from Button 3");
+        };
+    </script>
+
+</body>
+</html>
